@@ -1,0 +1,23 @@
+name: qfn_showcase_v3
+map:
+  resolution: 0.05
+  origin: [-15.0, -10.0, 0.0]
+  size_pixels: [600, 400]
+start:
+  x: -12.5
+  y: -7.5
+  yaw: 0.0
+goal:
+  x: 12.3
+  y: 7.4
+  yaw: 0.0
+static_boxes:
+  - {name: showcase_boundary_north, x: 0.0, y: 9.9, size_x: 30.0, size_y: 0.2, size_z: 1.2}
+  - {name: showcase_boundary_south, x: 0.0, y: -9.9, size_x: 30.0, size_y: 0.2, size_z: 1.2}
+  - {name: showcase_boundary_west, x: -14.9, y: 0.0, size_x: 0.2, size_y: 20.0, size_z: 1.2}
+  - {name: showcase_boundary_east, x: 14.9, y: 0.0, size_x: 0.2, size_y: 20.0, size_z: 1.2}
+  - {name: showcase_wall_left_vertical, x: -7.0, y: 2.0, size_x: 0.4, size_y: 13.5, size_z: 1.2}
+  - {name: showcase_wall_middle_horizontal, x: 0.0, y: -1.2, size_x: 13.8, size_y: 0.4, size_z: 1.2}
+  - {name: showcase_wall_right_vertical, x: 7.0, y: 5.0, size_x: 0.4, size_y: 7.0, size_z: 1.2}
+  - {name: showcase_island_lower, x: 0.0, y: -5.4, size_x: 3.0, size_y: 2.0, size_z: 1.2}
+  - {name: showcase_island_upper, x: -1.0, y: 4.6, size_x: 3.5, size_y: 2.2, size_z: 1.2}
