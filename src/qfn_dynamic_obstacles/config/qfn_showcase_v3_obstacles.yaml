@@ -1,0 +1,45 @@
+name: qfn_showcase_v3_obstacles
+count: 7
+obstacles:
+  - key: a1
+    start: [-5.0, -8.7]
+    end: [-5.0, -5.2]
+    speed: 0.55
+    pause_time: 0.6
+    initial_delay: 0.0
+  - key: a2
+    start: [2.6, -8.2]
+    end: [5.2, -3.6]
+    speed: 0.48
+    pause_time: 0.8
+    initial_delay: 1.5
+  - key: a3
+    start: [8.6, 2.8]
+    end: [12.2, 2.8]
+    speed: 0.52
+    pause_time: 0.7
+    initial_delay: 3.0
+  - key: b1
+    start: [-13.0, 7.5]
+    end: [-9.2, 7.5]
+    speed: 0.42
+    pause_time: 1.0
+    initial_delay: 0.8
+  - key: b2
+    start: [6.2, -8.9]
+    end: [11.2, -8.9]
+    speed: 0.5
+    pause_time: 0.6
+    initial_delay: 2.2
+  - key: b3
+    start: [-5.5, 7.2]
+    end: [-3.3, 7.2]
+    speed: 0.4
+    pause_time: 0.9
+    initial_delay: 3.6
+  - key: b4
+    start: [13.2, 0.0]
+    end: [13.2, 5.4]
+    speed: 0.46
+    pause_time: 0.8
+    initial_delay: 2.0

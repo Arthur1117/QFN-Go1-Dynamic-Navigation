@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="qfn_showcase_v3_a3">
+    <static>false</static>
+    <allow_auto_disable>false</allow_auto_disable>
+    <link name="base_link">
+      <inertial>
+        <mass>8.0</mass>
+        <inertia>
+          <ixx>1.3867</ixx>
+          <iyy>1.3867</iyy>
+          <izz>0.8533</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0.6 0 0 0</pose>
+        <geometry><box><size>0.8 0.8 1.2</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <pose>0 0 0.6 0 0 0</pose>
+        <geometry><box><size>0.8 0.8 1.2</size></box></geometry>
+        <material>
+          <ambient>0.96 0.52 0.06 1</ambient>
+          <diffuse>0.96 0.52 0.06 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <plugin
+      name="gazebo_ros_planar_move_a3"
+      filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <namespace>/qfn_showcase_v3_a3</namespace>
+      </ros>
+      <update_rate>50.0</update_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+  </model>
+</sdf>
