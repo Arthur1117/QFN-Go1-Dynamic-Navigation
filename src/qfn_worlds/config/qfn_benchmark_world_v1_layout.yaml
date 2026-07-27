@@ -1,0 +1,45 @@
+world:
+  name: qfn_benchmark_world_v1
+  size_x: 30.0
+  size_y: 20.0
+  frame_id: map
+
+zones:
+  start:
+    x: -12.5
+    y: -7.5
+
+  goal:
+    x: 12.5
+    y: 7.7
+
+  s_turn:
+    center_x: -8.4
+    center_y: 0.0
+
+  central_route_choice:
+    center_x: 0.0
+    center_y: 0.0
+
+  static_obstacles:
+    center_x: 9.0
+    center_y: 0.0
+
+  dynamic_crossing:
+    center_x: 0.0
+    center_y: -7.5
+    lane_length: 20.0
+    lane_width: 1.8
+
+planned_routes:
+  - name: route_s_turn
+    start: [-12.5, -7.5]
+    goal: [-5.0, 7.5]
+
+  - name: route_static_obstacles
+    start: [-12.5, -7.5]
+    goal: [12.5, 7.7]
+
+  - name: route_dynamic_crossing
+    start: [-12.5, -7.5]
+    goal: [12.5, -7.5]

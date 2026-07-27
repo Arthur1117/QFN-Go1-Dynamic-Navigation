@@ -1,0 +1,9 @@
+<library path="qfn_mppi_dynamic_critic">
+  <class
+    type="mppi::critics::DynamicRiskCritic"
+    base_class_type="mppi::critics::CriticFunction">
+    <description>
+      Time-indexed CV/CA/STOP/REV dynamic obstacle risk critic.
+    </description>
+  </class>
+</library>

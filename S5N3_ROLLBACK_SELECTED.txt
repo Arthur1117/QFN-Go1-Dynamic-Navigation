@@ -1,0 +1,9 @@
+NAME=QFN S5N3 Balanced Rollback
+STATUS=SELECTED_ENGINEERING_FALLBACK
+VX_MAX=0.45
+RESTORED_AT=20260723_181825
+SOURCE_CPP=/home/xu/go1_project3_competition/baselines/qfn_native_pdmppi_demo_v1_s5n3_latest/critic/dynamic_risk_critic.cpp
+SOURCE_PARAMS=/home/xu/go1_project3_competition/baselines/qfn_native_pdmppi_demo_v1_s5n3_latest/params/nav2_qfn_s5n3_monotonic_commitment045.yaml
+SOURCE_LAUNCH=/home/xu/go1_project3_competition/baselines/qfn_native_pdmppi_demo_v1_s5n3_latest/launch/qfn_navigation_s5n3_monotonic_commitment.launch.py
+REASON=Stop parameter-tuning loop; preserve best observed balance.
+NEXT_ROUTE=Perception association stabilization + explicit MPPI wait samples.

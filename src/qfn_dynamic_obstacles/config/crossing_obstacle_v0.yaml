@@ -1,0 +1,20 @@
+scenario:
+  name: crossing_obstacle_v0
+
+spawn:
+  x: 0.0
+  y: -9.0
+  z: 0.0
+
+motion:
+  axis: y
+  speed: 0.55
+  lower_y: -9.0
+  upper_y: -6.0
+  travel_time: 5.45
+  pause_time: 0.80
+  initial_delay: 2.0
+
+topics:
+  command: /qfn_crossing_obstacle/cmd_vel
+  odometry: /qfn_crossing_obstacle/odom

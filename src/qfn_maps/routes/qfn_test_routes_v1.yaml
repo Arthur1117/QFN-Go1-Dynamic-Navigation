@@ -1,0 +1,35 @@
+frame_id: map
+
+poses:
+  start:
+    x: -12.5
+    y: -7.5
+    yaw: 0.0
+
+  goal_main:
+    x: 12.5
+    y: 7.7
+    yaw: 0.0
+
+  goal_s_turn:
+    x: -5.0
+    y: 7.5
+    yaw: 1.57
+
+  goal_dynamic:
+    x: 12.5
+    y: -7.5
+    yaw: 0.0
+
+routes:
+  - name: main_full_map
+    start: start
+    goal: goal_main
+
+  - name: s_turn_test
+    start: start
+    goal: goal_s_turn
+
+  - name: dynamic_crossing_test
+    start: start
+    goal: goal_dynamic

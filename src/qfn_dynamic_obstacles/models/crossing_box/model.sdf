@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="qfn_crossing_obstacle_v0">
+
+    <static>false</static>
+    <self_collide>false</self_collide>
+
+    <link name="link">
+
+      <gravity>false</gravity>
+
+      <inertial>
+        <mass>35.0</mass>
+        <inertia>
+          <ixx>5.25</ixx>
+          <iyy>5.25</iyy>
+          <izz>3.73</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+
+      <collision name="collision">
+        <pose>0 0 0.60 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.80 0.80 1.20</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+
+      <visual name="visual">
+        <pose>0 0 0.60 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.80 0.80 1.20</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.10 0.28 0.88 1.0</ambient>
+          <diffuse>0.10 0.28 0.88 1.0</diffuse>
+          <specular>0.15 0.15 0.15 1.0</specular>
+        </material>
+      </visual>
+
+    </link>
+
+    <plugin
+      name="gazebo_ros_planar_move"
+      filename="libgazebo_ros_planar_move.so">
+
+      <ros>
+        <namespace>/qfn_crossing_obstacle</namespace>
+      </ros>
+
+      <update_rate>50.0</update_rate>
+      <publish_rate>10.0</publish_rate>
+
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+
+      <odometry_frame>map</odometry_frame>
+      <robot_base_frame>link</robot_base_frame>
+
+      <covariance_x>0.0001</covariance_x>
+      <covariance_y>0.0001</covariance_y>
+      <covariance_yaw>0.001</covariance_yaw>
+
+    </plugin>
+
+  </model>
+</sdf>
