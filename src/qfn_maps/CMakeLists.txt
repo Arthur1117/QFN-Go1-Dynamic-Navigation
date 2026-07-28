@@ -9,6 +9,7 @@ install(
     routes
     launch
     config
+    xml
   DESTINATION share/${PROJECT_NAME}
 )
 

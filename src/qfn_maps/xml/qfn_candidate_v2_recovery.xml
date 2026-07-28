@@ -1,0 +1,98 @@
+<!--
+  QFN Candidate V2-R1 recovery behavior tree.
+
+  Normal behavior:
+    - Replan global route at 1 Hz.
+    - Follow it with the frozen S5N3 MPPI controller.
+
+  Recovery behavior:
+    - Context-specific costmap clearing remains enabled.
+    - If navigation still fails, try a guarded short backup first.
+    - Then try a limited spin, short wait, and full costmap clearing.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="6" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+
+        <ControllerSelector
+          selected_controller="{selected_controller}"
+          default_controller="FollowPath"
+          topic_name="controller_selector"/>
+
+        <PlannerSelector
+          selected_planner="{selected_planner}"
+          default_planner="GridBased"
+          topic_name="planner_selector"/>
+
+        <RateController hz="1.0">
+          <RecoveryNode
+            number_of_retries="1"
+            name="ComputePathToPose">
+
+            <ReactiveSequence>
+              <GoalUpdater
+                input_goal="{goal}"
+                output_goal="{updated_goal}">
+                <ComputePathToPose
+                  goal="{goal}"
+                  path="{path}"
+                  planner_id="{selected_planner}"/>
+              </GoalUpdater>
+            </ReactiveSequence>
+
+            <ClearEntireCostmap
+              name="ClearGlobalCostmap-Context"
+              service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+
+        <RecoveryNode
+          number_of_retries="1"
+          name="FollowPath">
+
+          <ReactiveSequence>
+            <FollowPath
+              path="{path}"
+              controller_id="{selected_controller}"/>
+          </ReactiveSequence>
+
+          <ClearEntireCostmap
+            name="ClearLocalCostmap-Context"
+            service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+
+      <ReactiveFallback name="RecoveryFallback">
+        <GoalUpdated/>
+
+        <RoundRobin name="RecoveryActions">
+
+          <BackUp
+            name="BackUpRecovery"
+            backup_dist="0.25"
+            backup_speed="0.06"/>
+
+          <Spin
+            name="SpinRecovery"
+            spin_dist="1.20"/>
+
+          <Wait
+            name="WaitRecovery"
+            wait_duration="1.0"/>
+
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap
+              name="ClearLocalCostmap-Subtree"
+              service_name="local_costmap/clear_entirely_local_costmap"/>
+
+            <ClearEntireCostmap
+              name="ClearGlobalCostmap-Subtree"
+              service_name="global_costmap/clear_entirely_global_costmap"/>
+          </Sequence>
+
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>
