@@ -312,5 +312,35 @@
         <view_controller>orbit</view_controller>
       </camera>
     </gui>
+  
+    <!-- Final-recording route blocker:
+         closes the shortcut between the middle wall and lower island,
+         forcing the southern route with A2/B2 dynamic interactions. -->
+    <model name='showcase_route_blocker_south_detour'>
+      <static>true</static>
+      <pose>0.000 -2.900 0.600 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.500 3.400 1.200</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.500 3.400 1.200</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.18 0.06 1</ambient>
+            <diffuse>0.72 0.24 0.08 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
   </world>
 </sdf>

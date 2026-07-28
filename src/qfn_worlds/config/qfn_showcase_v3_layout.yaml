@@ -21,3 +21,11 @@ static_boxes:
   - {name: showcase_wall_right_vertical, x: 7.0, y: 5.0, size_x: 0.4, size_y: 7.0, size_z: 1.2}
   - {name: showcase_island_lower, x: 0.0, y: -5.4, size_x: 3.0, size_y: 2.0, size_z: 1.2}
   - {name: showcase_island_upper, x: -1.0, y: 4.6, size_x: 3.5, size_y: 2.2, size_z: 1.2}
+
+# Final-recording route forcing wall.
+# Connects the middle wall to the lower island so NavFn cannot use
+# the short northern gap and must use the southern dynamic-obstacle route.
+showcase_route_blocker_south_detour:
+  center: [0.000, -2.900, 0.600]
+  size: [0.500, 3.400, 1.200]
+  purpose: force_southern_dynamic_obstacle_route

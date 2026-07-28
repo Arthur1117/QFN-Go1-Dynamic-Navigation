@@ -150,6 +150,11 @@ setup(
                 "trajectory_predictor_v3_multimodel:main"
             ),
             (
+                "trajectory_predictor_v4_handoff = "
+                "qfn_dynamic_obstacles."
+                "trajectory_predictor_v4_handoff:main"
+            ),
+            (
                 "multi_hypothesis_risk_v3_1 = "
                 "qfn_dynamic_obstacles."
                 "multi_hypothesis_risk_v3_1:main"
